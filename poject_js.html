@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Programa-JS</title>
+
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: #f8f5f4;
+            color: #342b2c;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        header.bg-danger {
+            background-color: #4e000b !important;
+        }
+
+        .card-custom {
+            background: #fff;
+            border: 1px solid #e5dcdd;
+            border-radius: 12px;
+        }
+
+        .text-red {
+            color: #4e000b;
+        }
+
+        .btn-option {
+            background: #fff;
+            color: #342b2c;
+            border: 1px solid #d9cacc;
+            min-height: 65px;
+            white-space: normal;
+        }
+
+        .btn-option:hover {
+            color: #342b2c;
+            border-color: #4e000b;
+        }
+
+        .btn-option.active {
+            background: #4e000b;
+            border-color: #4e000b;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #4e000b;
+            border-color: #4e000b;
+        }
+
+        .btn-danger:hover,
+        .btn-danger:focus,
+        .btn-danger:not(:disabled):not(.disabled):active {
+            background-color: #390008;
+            border-color: #390008;
+        }
+
+        .btn-danger:focus,
+        .btn-danger:not(:disabled):not(.disabled):active:focus {
+            box-shadow: 0 0 0 .2rem rgba(78, 0, 11, .25);
+        }
+
+        .form-control,
+        .custom-select {
+            background: #fff;
+            color: #49383a;
+            border-color: #d9cacc;
+        }
+
+        .form-control:focus,
+        .custom-select:focus {
+            background: #fff;
+            color: #49383a;
+            border-color: #4e000b;
+            box-shadow: 0 0 0 .2rem rgba(78, 0, 11, .18);
+        }
+
+        .form-control::placeholder {
+            color: #8c7a7c;
+        }
+
+        .linha-resultado {
+            border-bottom: 1px solid #ece3e4;
+            padding: 12px 0;
+        }
+
+        footer {
+            border-top: 1px solid #e5dcdd;
+            padding-top: 20px;
+            background-color: #4e000b;
+        }
+
+        footer p {
+            color: #fff;
+            font-size: 0.9rem;
+        }
+
+        .total-box {
+            background: #faf6f6;
+            border: 1px solid #e5dcdd;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .valor-total {
+            color: #4e000b;
+            font-size: 1.7rem;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .texto-secundario {
+            color: #7b6c6d;
+        }
+
+        label {
+            color: #49383a;
+            font-size: .9rem;
+        }
+    </style>
+</head>
+
+<body onload="alerta()">
+    <header class="bg-danger text-white text-center py-3">
+        <h1>
+            Quanto custa importar uma viatura para Moçambique?
+        </h1>
+
+        <p>
+            Usando o simulador abaixo, poderá calcular o custo total de importação de uma viatura para Moçambique,
+            incluindo todos os impostos e taxas.
+        </p>
+    </header>
+
+    <div class="container py-5">
+
+
+
+
+        <div class="row">
+
+
+            <div class="col-lg-7 mb-4">
+
+
+
+
+                <section class="card card-custom">
+                    <div class="card-body">
+                        <h2 class="h6 font-weight-bold mb-4">
+                            Dados da importação
+                        </h2>
+
+                        <form id="formulario">
+
+                            <div class="form-group">
+                                <label for="moeda">Moeda da importação</label>
+
+                                <select id="moeda" class="custom-select">
+                                    <option value="USD">USD — Dólar americano</option>
+                                    <option value="EUR">EUR — Euro</option>
+                                    <option value="ZAR">ZAR — Rand sul-africano</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="precoCif">
+                                    Valor da importação (CIF)
+                                </label>
+
+                                <input type="number" id="precoCif" class="form-control" min="0.01" step="0.01"
+                                    placeholder="Ex.: 5000" required>
+
+                                <small class="texto-secundario">
+                                    Introduza o preço na moeda seleccionada.
+                                </small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cambio">
+                                    Câmbio do dia (MT)
+                                </label>
+
+                                <input type="number" id="cambio" class="form-control" min="0.01" step="0.01"
+                                    value="64.59" required>
+
+
+                            </div>
+
+                            <button type="submit" class="btn btn-danger btn-block mt-4">
+                                Calcular custo de importação
+                            </button>
+
+                            <button type="reset" class="btn btn-outline-secondary btn-block mt-2">
+                                Limpar dados
+                            </button>
+
+                        </form>
+                    </div>
+                </section>
+            </div>
+
+
+            <div class="col-lg-5">
+                <section class="card card-custom">
+                    <div class="card-body p-4">
+
+                        <h2 class="h5 font-weight-bold mb-4">
+                            Resumo dos custos
+                        </h2>
+
+                        <div class="linha-resultado">
+                            <div class="texto-secundario small">
+                                Valor da viatura convertido para MT
+                            </div>
+                            <div id="valCifMt" class="font-weight-bold">
+                                0,00 MT
+                            </div>
+                        </div>
+
+                        <div class="linha-resultado">
+                            <div class="texto-secundario small">
+                                Direitos aduaneiros (20%)
+                            </div>
+                            <div id="valDireitos">0,00 MT</div>
+                        </div>
+
+                        <div class="linha-resultado">
+                            <div class="texto-secundario small">
+                                ICE (5%)
+                            </div>
+                            <div id="valIce">0,00 MT</div>
+                        </div>
+
+                        <div class="linha-resultado">
+                            <div class="texto-secundario small">
+                                IVA (16%)
+                            </div>
+                            <div id="valIva">0,00 MT</div>
+                        </div>
+
+                        <div class="linha-resultado">
+                            <div class="texto-secundario small">
+                                Total dos impostos
+                            </div>
+                            <div id="valImpostos" class="font-weight-bold">
+                                0,00 MT
+                            </div>
+                        </div>
+
+                        <div class="total-box mt-4 text-center">
+                            <div class="small texto-secundario mb-2">
+                                TOTAL A PAGAR
+                            </div>
+
+                            <div id="valTotal" class="valor-total">
+                                0,00 MT
+                            </div>
+
+                            <small class="texto-secundario">
+                                Valor da viatura + impostos
+                            </small>
+                        </div>
+
+                        <div id="mensagem" class="alert alert-success mt-3 mb-0" role="status" hidden>
+                            Cálculo efectuado com sucesso.
+                        </div>
+
+
+
+                    </div>
+                </section>
+            </div>
+
+        </div>
+
+
+
+    </div>
+    <footer class="text-center texto-secundario small mt-5">
+
+        <p>
+            Idilson Pedro Mondlane © Copyright 2025.
+        </p>
+    </footer>
+
+    <!-- JavaScript do Bootstrap 4 -->
+    <script src="js/jquery-3.5.1.slim.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript do projeto -->
+    <script src="programajs.js"></script>
+</body>
+
+</html>

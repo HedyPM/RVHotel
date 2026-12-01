@@ -1,0 +1,25 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# PHP and dependency artifacts
+vendor/
+node_modules/
+*.log
+*.cache
+
+# Temporary uploads and database backups
+uploads/temp/
+tmp/
+cache/
+*.sql.gz
+*.sql.zip
+*.bak

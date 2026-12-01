@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <script>(function () { var t; try { t = localStorage.getItem('frontdesk-theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; } document.documentElement.setAttribute('data-theme', t); document.documentElement.setAttribute('data-bs-theme', t); })();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guests &middot; Frontdesk Hotel Management</title>
+  <meta name="description" content="Guest profiles with contact details, preferences, front desk notes and stay history for in-house and returning guests.">
+  <meta name="theme-color" content="#1c1b19">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1b19'/%3E%3Cpath d='M7 22h18M8.5 22a7.5 7.5 0 0 1 15 0M16 14.5V12M14 12h4' fill='none' stroke='%23c9a263' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="guests">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="app">
+
+  <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Sidebar">
+    <div class="sidebar-head">
+      <a class="brand" href="index.html" aria-label="Frontdesk, go to dashboard">
+        <span class="brand-mark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 18.5h18"/><path d="M4.5 18.5a7.5 7.5 0 0 1 15 0"/><path d="M12 11V8.5M10 8.5h4"/></svg></span>
+        <span class="brand-word">Frontdesk</span>
+      </a>
+      <button class="icon-btn sidebar-close d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+
+    <nav class="side-nav" aria-label="Main">
+      <p class="side-label">Front office</p>
+      <ul class="side-list">
+        <li><a class="side-link" href="index.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7.5" height="9" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="5.5" rx="1.5"/><rect x="13.5" y="11.5" width="7.5" height="9.5" rx="1.5"/><rect x="3" y="15" width="7.5" height="6" rx="1.5"/></svg><span>Dashboard</span></a></li>
+        <li><a class="side-link" href="reservations.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/></svg><span>Reservations</span><span class="side-count">28</span></a></li>
+        <li><a class="side-link" href="calendar.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M6.5 13h6M10 17h7.5"/></svg><span>Tape chart</span></a></li>
+        <li><a class="side-link active" href="guests.html" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7.5" r="3.75"/><path d="M21 20v-1.5a4 4 0 0 0-3-3.87M15.5 3.9a3.75 3.75 0 0 1 0 7.2"/></svg><span>Guests</span></a></li>
+      </ul>
+      <p class="side-label">Operations</p>
+      <ul class="side-list">
+        <li><a class="side-link" href="rooms.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19.5V12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.5"/><path d="M5 10V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V10"/><path d="M12 4.5V10M3 16.5h18"/></svg><span>Rooms</span><span class="side-count is-warn">4 dirty</span></a></li>
+        <li><a class="side-link" href="housekeeping.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 3.5 12.9 8.6 18 10.5l-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="m18.5 14.5.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg><span>Housekeeping</span><span class="side-count">47%</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="side-tonight">
+      <div class="side-tonight-head">
+        <span>Tonight</span>
+        <strong>87.5%</strong>
+      </div>
+      <div class="side-meter" role="img" aria-label="42 of 48 rooms sold tonight"><span style="width:87.5%"></span></div>
+      <p>42 of 48 rooms sold &middot; 6 available</p>
+    </div>
+
+    <div class="side-user">
+      <span class="avatar avatar-sm avatar-brass" aria-hidden="true">EM</span>
+      <span class="side-user-text">
+        <strong>Elena Marsh</strong>
+        <small>Front office manager</small>
+      </span>
+      <a class="icon-btn icon-btn-quiet" href="login.html" aria-label="Sign out"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></a>
+    </div>
+  </aside>
+
+    <div class="app-main">
+
+    <header class="topbar">
+      <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+
+      <div class="dropdown property-switch">
+        <button class="property-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Property: The Harlow Hotel. Switch property">
+          <span class="property-mark" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg></span>
+          <span class="property-text">
+            <span class="property-name" data-property-name>The Harlow Hotel</span>
+            <span class="property-meta" data-property-meta>Chicago &middot; 48 rooms</span>
+          </span>
+          <svg class="ic property-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="dropdown-menu property-menu">
+          <li><p class="dropdown-header">Switch property</p></li>
+          <li><button class="dropdown-item is-selected" type="button" data-property="The Harlow Hotel" data-meta="Chicago &middot; 48 rooms" aria-current="true"><span><strong>The Harlow Hotel</strong><small>Chicago &middot; 48 rooms</small></span><svg class="ic property-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button class="dropdown-item" type="button" data-property="Harlow Lakeshore" data-meta="Milwaukee &middot; 36 rooms"><span><strong>Harlow Lakeshore</strong><small>Milwaukee &middot; 36 rooms</small></span><svg class="ic property-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+          <li><button class="dropdown-item" type="button" data-property="The Harlow Annex" data-meta="Chicago &middot; 22 rooms"><span><strong>The Harlow Annex</strong><small>Chicago &middot; 22 rooms</small></span><svg class="ic property-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></button></li>
+        </ul>
+      </div>
+
+      <form class="topbar-search d-none d-md-flex" action="reservations.html" method="get" role="search">
+        <label class="visually-hidden" for="topbar-q">Search reservations</label>
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg>
+        <input id="topbar-q" name="q" type="search" placeholder="Guest, room or confirmation" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+
+      <div class="topbar-actions">
+        <span class="business-date d-none d-xl-inline-flex"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg><span>Business date</span><strong>Thu 24 Sep</strong></span>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle>
+          <span class="theme-icon-light"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.5 6.5 0 0 0 11 11z"/></svg></span>
+          <span class="theme-icon-dark"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        </button>
+        <div class="dropdown">
+          <button class="icon-btn notif-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications, 3 unread"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-dot" data-notif-dot></span></button>
+          <div class="dropdown-menu dropdown-menu-end notif-menu">
+            <div class="notif-head">
+              <p class="notif-title">Notifications</p>
+              <button class="link-btn" type="button" data-notif-clear>Mark all read</button>
+            </div>
+            <ul class="notif-list">
+              <li class="is-unread"><span class="notif-ic is-brass"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span><span><strong>VIP arrival at 15:00</strong><small>Amara Okafor &middot; Junior Suite 411</small></span><time>12m</time></li>
+              <li class="is-unread"><span class="notif-ic is-warn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 3 11.5 10.5"/><path d="M8.5 9.5 14.5 15.5"/><path d="M8.5 9.5c-2 2-4.5 3-6 3.5 1 3 3.5 6.5 8 8 .5-1.5 1.5-4 3.5-6"/><path d="M6 15.5l2-2M9 18.5l2-2"/></svg></span><span><strong>Rush clean requested</strong><small>Room 209 &middot; early check-in 13:00</small></span><time>25m</time></li>
+              <li class="is-unread"><span class="notif-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span><strong>407 back tomorrow</strong><small>Engineering updated the work order</small></span><time>1h</time></li>
+            </ul>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu for Elena Marsh">
+            <span class="avatar avatar-sm avatar-brass" aria-hidden="true">EM</span>
+            <span class="user-name d-none d-xl-flex"><strong>Elena Marsh</strong><small>Morning shift</small></span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><p class="dropdown-item-text small mb-0">Morning shift &middot; 07:00&ndash;15:00</p></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="housekeeping.html">Shift task sheet</a></li>
+            <li><a class="dropdown-item" href="login.html">Sign out</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="app-content" tabindex="-1">
+
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Front office</p>
+          <h1 class="page-title">Guest profiles</h1>
+          <p class="page-sub">Preferences and history for guests in house, arriving today and coming back soon.</p>
+        </div>
+      </div>
+
+      <div class="guests-layout">
+        <section class="panel guest-list-panel" aria-labelledby="gl-title">
+          <h2 class="visually-hidden" id="gl-title">Guest list</h2>
+          <div class="guest-list-tools">
+            <label class="visually-hidden" for="guest-q">Search guests</label>
+            <div class="input-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg><input class="form-control" id="guest-q" type="search" placeholder="Search by name" data-guest-search></div>
+            <div class="seg-control seg-control-full" role="group" aria-label="Filter guests">
+              <button type="button" aria-pressed="true" data-guest-filter="">All</button>
+              <button type="button" aria-pressed="false" data-guest-filter="vip">VIP</button>
+              <button type="button" aria-pressed="false" data-guest-filter="inhouse">In house</button>
+              <button type="button" aria-pressed="false" data-guest-filter="arriving">Arriving</button>
+            </div>
+          </div>
+          <ul class="guest-list" data-guest-list>
+            <li>
+              <a class="guest-item is-active" href="#guest-okafor" data-guest="okafor" data-filter="vip arriving" data-name="amara okafor" aria-current="true">
+                <span class="avatar avatar-brass" aria-hidden="true">AO</span>
+                <span class="guest-item-text"><strong>Amara Okafor</strong><small>Arriving today &middot; 411</small></span>
+                <span class="tag tag-brass">VIP</span>
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-ellery" data-guest="ellery" data-filter="vip inhouse" data-name="marcus ellery">
+                <span class="avatar avatar-brass" aria-hidden="true">ME</span>
+                <span class="guest-item-text"><strong>Marcus Ellery</strong><small>In house &middot; 412</small></span>
+                <span class="tag tag-brass">VIP</span>
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-lindqvist" data-guest="lindqvist" data-filter="inhouse" data-name="ingrid lindqvist">
+                <span class="avatar" aria-hidden="true">IL</span>
+                <span class="guest-item-text"><strong>Ingrid Lindqvist</strong><small>In house &middot; 110</small></span>
+                
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-kapoor" data-guest="kapoor" data-filter="arriving" data-name="priya kapoor">
+                <span class="avatar" aria-hidden="true">PK</span>
+                <span class="guest-item-text"><strong>Priya Kapoor</strong><small>Arriving today &middot; 112</small></span>
+                
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-beaumont" data-guest="beaumont" data-filter="arriving" data-name="delphine beaumont">
+                <span class="avatar" aria-hidden="true">DB</span>
+                <span class="guest-item-text"><strong>Delphine Beaumont</strong><small>Arriving today &middot; 309</small></span>
+                
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-ferreira" data-guest="ferreira" data-filter="inhouse" data-name="rafael ferreira">
+                <span class="avatar" aria-hidden="true">RF</span>
+                <span class="guest-item-text"><strong>Rafael Ferreira</strong><small>In house &middot; 307</small></span>
+                
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-adeyemi" data-guest="adeyemi" data-filter="inhouse" data-name="kwame adeyemi">
+                <span class="avatar" aria-hidden="true">KA</span>
+                <span class="guest-item-text"><strong>Kwame Adeyemi</strong><small>In house &middot; 305</small></span>
+                
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-nakamura" data-guest="nakamura" data-filter="arriving" data-name="hana nakamura">
+                <span class="avatar" aria-hidden="true">HN</span>
+                <span class="guest-item-text"><strong>Hana Nakamura</strong><small>Arriving today &middot; 211</small></span>
+                
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-thorne" data-guest="thorne" data-filter="" data-name="beatrix thorne">
+                <span class="avatar" aria-hidden="true">BT</span>
+                <span class="guest-item-text"><strong>Beatrix Thorne</strong><small>Next stay 30 Sep</small></span>
+                
+              </a>
+            </li>
+            <li>
+              <a class="guest-item" href="#guest-sorensen" data-guest="sorensen" data-filter="" data-name="anders sorensen">
+                <span class="avatar" aria-hidden="true">AS</span>
+                <span class="guest-item-text"><strong>Anders Sorensen</strong><small>Last stay Jul</small></span>
+                
+              </a>
+            </li>
+          </ul>
+          <p class="empty-note" data-guest-empty hidden>No guests match.</p>
+        </section>
+
+        <div class="guest-detail" data-guest-detail>
+          <article class="guest-profile" id="guest-okafor" aria-labelledby="gp-okafor" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl avatar-brass" aria-hidden="true">AO</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-okafor">Amara Okafor</h2>
+                <p class="gp-tags"><span class="tag tag-brass">VIP</span><span class="tag">Returning</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:amara.okafor@example.com">amara.okafor@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(404) 555-0187</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Atlanta, Georgia</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg><span>Okafor &amp; Lane Architects</span></li>
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">Arriving today</p>
+                <p class="gp-now-detail">Junior Suite 411 &middot; ETA 15:00 &middot; 3 nights</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>9</dd></div>
+              <div><dt>Nights</dt><dd>24</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$8,460</dd></div>
+              <div><dt>Average rate</dt><dd>$312</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-okafor-prefs">
+                <h3 class="gp-sub" id="gp-okafor-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">High floor</span><span class="pref">King bed</span><span class="pref">Away from the lift</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Feather-free pillows</span><span class="pref">Room at 20&deg;C</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Oat milk</span><span class="pref">No shellfish</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Champagne on arrival</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-okafor-notes">
+                <h3 class="gp-sub" id="gp-okafor-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Celebrated a promotion on her last visit; sent a note from the GM.</p><small>Elena Marsh &middot; 14 Jun</small></li>
+                  <li><p>Prefers text messages to calls for anything non-urgent.</p><small>Rosa Soto &middot; 2 Apr</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-okafor-hist">
+              <h3 class="gp-sub" id="gp-okafor-hist">Stay history</h3>
+              <p class="gp-hist-note">Latest 4 of 9 stays</p>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>12&ndash;15 Jun</td><td><strong>411</strong> <small>Junior Suite</small></td><td class="num">3</td><td>Bed &amp; breakfast</td><td class="num">$1,146</td></tr>
+                    <tr><td>2&ndash;4 Apr</td><td><strong>410</strong> <small>Deluxe King</small></td><td class="num">2</td><td>Best available</td><td class="num">$612</td></tr>
+                    <tr><td>8&ndash;11 Feb</td><td><strong>411</strong> <small>Junior Suite</small></td><td class="num">3</td><td>Bed &amp; breakfast</td><td class="num">$1,188</td></tr>
+                    <tr><td>14&ndash;16 Nov</td><td><strong>309</strong> <small>Deluxe King</small></td><td class="num">2</td><td>Corporate</td><td class="num">$470</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-ellery" aria-labelledby="gp-ellery" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl avatar-brass" aria-hidden="true">ME</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-ellery">Marcus Ellery</h2>
+                <p class="gp-tags"><span class="tag tag-brass">VIP</span><span class="tag tag-slate">Corporate</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:marcus.ellery@example.com">marcus.ellery@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(312) 555-0114</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Chicago, Illinois</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg><span>Lakeshore Partners</span></li>
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">In house</p>
+                <p class="gp-now-detail">Harlow Suite 412 &middot; night 3 of 5</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>14</dd></div>
+              <div><dt>Nights</dt><dd>41</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$17,930</dd></div>
+              <div><dt>Average rate</dt><dd>$437</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-ellery-prefs">
+                <h3 class="gp-sub" id="gp-ellery-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">Harlow Suite</span><span class="pref">Corner room</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Firm pillows</span><span class="pref">Blackout blinds</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Espresso machine</span><span class="pref">Printed morning paper</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Late checkout</span><span class="pref">Car to O&rsquo;Hare</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-ellery-notes">
+                <h3 class="gp-sub" id="gp-ellery-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Hosts client dinners at Linden; hold table 12 when he books.</p><small>Elena Marsh &middot; 3 Sep</small></li>
+                  <li><p>Invoices go to accounts@lakeshore.example.com, never the room folio.</p><small>Jonas Reyes &middot; 19 Aug</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-ellery-hist">
+              <h3 class="gp-sub" id="gp-ellery-hist">Stay history</h3>
+              <p class="gp-hist-note">Latest 5 of 14 stays</p>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>22&ndash;27 Sep</td><td><strong>412</strong> <small>Harlow Suite</small></td><td class="num">5</td><td>Corporate</td><td class="num"><span class="badge-state is-checked-in">In house</span></td></tr>
+                    <tr><td>1&ndash;4 Sep</td><td><strong>412</strong> <small>Harlow Suite</small></td><td class="num">3</td><td>Corporate</td><td class="num">$1,247</td></tr>
+                    <tr><td>11&ndash;13 Aug</td><td><strong>411</strong> <small>Junior Suite</small></td><td class="num">2</td><td>Corporate</td><td class="num">$576</td></tr>
+                    <tr><td>20&ndash;24 Jul</td><td><strong>412</strong> <small>Harlow Suite</small></td><td class="num">4</td><td>Corporate</td><td class="num">$1,663</td></tr>
+                    <tr><td>9&ndash;11 Jun</td><td><strong>412</strong> <small>Harlow Suite</small></td><td class="num">2</td><td>Corporate</td><td class="num">$831</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-lindqvist" aria-labelledby="gp-lindqvist" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">IL</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-lindqvist">Ingrid Lindqvist</h2>
+                <p class="gp-tags"><span class="tag">Returning</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:ingrid.lindqvist@example.com">ingrid.lindqvist@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+46 8 555 0161</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Stockholm, Sweden</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg><span>Nordvik Design</span></li>
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">In house</p>
+                <p class="gp-now-detail">Deluxe King 110 &middot; checked in 09:15</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>5</dd></div>
+              <div><dt>Nights</dt><dd>17</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$4,390</dd></div>
+              <div><dt>Average rate</dt><dd>$258</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-lindqvist-prefs">
+                <h3 class="gp-sub" id="gp-lindqvist-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">Quiet side</span><span class="pref">Walk-in shower</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Extra towels</span><span class="pref">Sparkling water</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Breakfast at 06:30</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Early check-in when possible</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-lindqvist-notes">
+                <h3 class="gp-sub" id="gp-lindqvist-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Flies in on the overnight from Stockholm; room was ready at 09:15 today.</p><small>Elena Marsh &middot; 24 Sep</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-lindqvist-hist">
+              <h3 class="gp-sub" id="gp-lindqvist-hist">Stay history</h3>
+              <p class="gp-hist-note">Latest 3 of 5 stays</p>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>24&ndash;27 Sep</td><td><strong>110</strong> <small>Deluxe King</small></td><td class="num">3</td><td>Best available</td><td class="num"><span class="badge-state is-checked-in">In house</span></td></tr>
+                    <tr><td>5&ndash;9 May</td><td><strong>108</strong> <small>Deluxe King</small></td><td class="num">4</td><td>Best available</td><td class="num">$1,036</td></tr>
+                    <tr><td>17&ndash;21 Jan</td><td><strong>110</strong> <small>Deluxe King</small></td><td class="num">4</td><td>Advance purchase</td><td class="num">$912</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-kapoor" aria-labelledby="gp-kapoor" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">PK</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-kapoor">Priya Kapoor</h2>
+                <p class="gp-tags"><span class="tag">Returning</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:priya.kapoor@example.com">priya.kapoor@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(415) 555-0133</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>San Francisco, California</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg><span>Tallgrass Health</span></li>
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">Arriving today</p>
+                <p class="gp-now-detail">Junior Suite 112 &middot; ETA 16:30 &middot; 4 nights</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>4</dd></div>
+              <div><dt>Nights</dt><dd>13</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$3,820</dd></div>
+              <div><dt>Average rate</dt><dd>$294</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-kapoor-prefs">
+                <h3 class="gp-sub" id="gp-kapoor-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">Junior Suite</span><span class="pref">Bath tub</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Feather-free pillows</span><span class="pref">Yoga mat</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Oat milk</span><span class="pref">Vegetarian</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Turndown at 21:00</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-kapoor-notes">
+                <h3 class="gp-sub" id="gp-kapoor-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Speaking at the McCormick conference this week; may need the business centre printer.</p><small>Rosa Soto &middot; 21 Sep</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-kapoor-hist">
+              <h3 class="gp-sub" id="gp-kapoor-hist">Stay history</h3>
+              <p class="gp-hist-note">Latest 3 of 4 stays</p>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>3&ndash;6 Jul</td><td><strong>112</strong> <small>Junior Suite</small></td><td class="num">3</td><td>Best available</td><td class="num">$1,017</td></tr>
+                    <tr><td>10&ndash;13 Mar</td><td><strong>211</strong> <small>Junior Suite</small></td><td class="num">3</td><td>Best available</td><td class="num">$1,017</td></tr>
+                    <tr><td>2&ndash;5 Oct</td><td><strong>208</strong> <small>Deluxe King</small></td><td class="num">3</td><td>Advance purchase</td><td class="num">$684</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-beaumont" aria-labelledby="gp-beaumont" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">DB</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-beaumont">Delphine Beaumont</h2>
+                <p class="gp-tags"><span class="tag">Returning</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:delphine.beaumont@example.com">delphine.beaumont@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(312) 555-0176</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Montreal, Quebec</span></li>
+
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">Arriving today</p>
+                <p class="gp-now-detail">Deluxe King 309 &middot; ETA 16:00 &middot; 2 nights</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>6</dd></div>
+              <div><dt>Nights</dt><dd>14</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$3,980</dd></div>
+              <div><dt>Average rate</dt><dd>$284</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-beaumont-prefs">
+                <h3 class="gp-sub" id="gp-beaumont-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">Away from the lift</span><span class="pref">Low floor</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Fresh flowers</span><span class="pref">Extra blanket</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Decaf only after 16:00</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Turndown at 20:00</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-beaumont-notes">
+                <h3 class="gp-sub" id="gp-beaumont-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Asked us to keep the same housekeeper (Aiyana) if possible.</p><small>Elena Marsh &middot; 30 May</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-beaumont-hist">
+              <h3 class="gp-sub" id="gp-beaumont-hist">Stay history</h3>
+              <p class="gp-hist-note">Latest 3 of 6 stays</p>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>27&ndash;30 May</td><td><strong>309</strong> <small>Deluxe King</small></td><td class="num">3</td><td>Bed &amp; breakfast</td><td class="num">$873</td></tr>
+                    <tr><td>14&ndash;16 Feb</td><td><strong>307</strong> <small>Deluxe King</small></td><td class="num">2</td><td>Bed &amp; breakfast</td><td class="num">$582</td></tr>
+                    <tr><td>6&ndash;8 Dec</td><td><strong>309</strong> <small>Deluxe King</small></td><td class="num">2</td><td>Best available</td><td class="num">$518</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-ferreira" aria-labelledby="gp-ferreira" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">RF</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-ferreira">Rafael Ferreira</h2>
+                <p class="gp-tags"><span class="tag">Returning</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:rafael.ferreira@example.com">rafael.ferreira@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(617) 555-0120</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Boston, Massachusetts</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg><span>Ferreira Studio</span></li>
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">In house</p>
+                <p class="gp-now-detail">Deluxe King 307 &middot; night 2 of 3</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>4</dd></div>
+              <div><dt>Nights</dt><dd>10</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$2,870</dd></div>
+              <div><dt>Average rate</dt><dd>$287</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-ferreira-prefs">
+                <h3 class="gp-sub" id="gp-ferreira-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">High floor</span><span class="pref">Desk by the window</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Firm mattress topper</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Gluten-free breakfast</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Gym access from 05:30</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-ferreira-notes">
+                <h3 class="gp-sub" id="gp-ferreira-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Photographer; often carries equipment cases. Offer the luggage room.</p><small>Rosa Soto &middot; 23 Sep</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-ferreira-hist">
+              <h3 class="gp-sub" id="gp-ferreira-hist">Stay history</h3>
+              <p class="gp-hist-note">Latest 3 of 4 stays</p>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>23&ndash;26 Sep</td><td><strong>307</strong> <small>Deluxe King</small></td><td class="num">3</td><td>Bed &amp; breakfast</td><td class="num"><span class="badge-state is-checked-in">In house</span></td></tr>
+                    <tr><td>18&ndash;20 Jun</td><td><strong>307</strong> <small>Deluxe King</small></td><td class="num">2</td><td>Bed &amp; breakfast</td><td class="num">$582</td></tr>
+                    <tr><td>2&ndash;5 Mar</td><td><strong>210</strong> <small>Deluxe King</small></td><td class="num">3</td><td>Best available</td><td class="num">$777</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-adeyemi" aria-labelledby="gp-adeyemi" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">KA</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-adeyemi">Kwame Adeyemi</h2>
+                <p class="gp-tags"><span class="tag tag-slate">Corporate</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:kwame.adeyemi@example.com">kwame.adeyemi@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(312) 555-0158</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Houston, Texas</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg><span>Brightwater Energy</span></li>
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">In house</p>
+                <p class="gp-now-detail">Classic Twin 305 &middot; checked in 10:05</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>2</dd></div>
+              <div><dt>Nights</dt><dd>4</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$880</dd></div>
+              <div><dt>Average rate</dt><dd>$220</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-adeyemi-prefs">
+                <h3 class="gp-sub" id="gp-adeyemi-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">Twin beds</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Iron and board</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Halal options</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Parking for one car</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-adeyemi-notes">
+                <h3 class="gp-sub" id="gp-adeyemi-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Travelling with a colleague; separate folios requested.</p><small>Elena Marsh &middot; 24 Sep</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-adeyemi-hist">
+              <h3 class="gp-sub" id="gp-adeyemi-hist">Stay history</h3>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>24&ndash;26 Sep</td><td><strong>305</strong> <small>Classic Twin</small></td><td class="num">2</td><td>Corporate</td><td class="num"><span class="badge-state is-checked-in">In house</span></td></tr>
+                    <tr><td>8&ndash;10 Apr</td><td><strong>306</strong> <small>Classic Twin</small></td><td class="num">2</td><td>Corporate</td><td class="num">$389</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-nakamura" aria-labelledby="gp-nakamura" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">HN</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-nakamura">Hana Nakamura</h2>
+                <p class="gp-tags"><span class="tag">First stay</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:hana.nakamura@example.com">hana.nakamura@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(206) 555-0149</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Seattle, Washington</span></li>
+
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">Arriving today</p>
+                <p class="gp-now-detail">Junior Suite 211 &middot; ETA 15:00 &middot; 5 nights</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>0</dd></div>
+              <div><dt>Nights</dt><dd>0</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$0</dd></div>
+              <div><dt>Average rate</dt><dd>&mdash;</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-nakamura-prefs">
+                <h3 class="gp-sub" id="gp-nakamura-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">Crib</span><span class="pref">Blackout blinds</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Child bathrobe</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Kids&rsquo; menu</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Stroller storage</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-nakamura-notes">
+                <h3 class="gp-sub" id="gp-nakamura-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>First stay with us, travelling with a toddler. Welcome amenity for the little one is approved.</p><small>Elena Marsh &middot; 22 Sep</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-nakamura-hist">
+              <h3 class="gp-sub" id="gp-nakamura-hist">Stay history</h3>
+              <p class="empty-note is-inline">No previous stays. This profile was created from today&rsquo;s booking.</p>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-thorne" aria-labelledby="gp-thorne" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">BT</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-thorne">Beatrix Thorne</h2>
+                <p class="gp-tags"><span class="tag">Returning</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:beatrix.thorne@example.com">beatrix.thorne@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(773) 555-0102</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Minneapolis, Minnesota</span></li>
+
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">Upcoming</p>
+                <p class="gp-now-detail">Classic Twin &middot; 30 Sep &ndash; 3 Oct</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>6</dd></div>
+              <div><dt>Nights</dt><dd>15</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$3,310</dd></div>
+              <div><dt>Average rate</dt><dd>$221</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-thorne-prefs">
+                <h3 class="gp-sub" id="gp-thorne-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">Twin beds</span><span class="pref">Ground or first floor</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Hypoallergenic bedding</span><span class="pref">Pet bed and bowls</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Oat milk</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Travels with a small dog</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-thorne-notes">
+                <h3 class="gp-sub" id="gp-thorne-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Dog is called Pepper. Add the pet cleaning fee to the folio.</p><small>Rosa Soto &middot; 11 Aug</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-thorne-hist">
+              <h3 class="gp-sub" id="gp-thorne-hist">Stay history</h3>
+              <p class="gp-hist-note">Latest 3 of 6 stays</p>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>8&ndash;11 Aug</td><td><strong>105</strong> <small>Classic Twin</small></td><td class="num">3</td><td>Best available</td><td class="num">$687</td></tr>
+                    <tr><td>19&ndash;21 May</td><td><strong>106</strong> <small>Classic Twin</small></td><td class="num">2</td><td>Best available</td><td class="num">$458</td></tr>
+                    <tr><td>2&ndash;5 Jan</td><td><strong>105</strong> <small>Classic Twin</small></td><td class="num">3</td><td>Advance purchase</td><td class="num">$605</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+          <article class="guest-profile" id="guest-sorensen" aria-labelledby="gp-sorensen" tabindex="-1">
+            <div class="gp-head">
+              <span class="avatar avatar-xl" aria-hidden="true">AS</span>
+              <div class="gp-id">
+                <h2 class="gp-name" id="gp-sorensen">Anders Sorensen</h2>
+                <p class="gp-tags"><span class="tag">Returning</span></p>
+                <ul class="gp-contact">
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg><a href="mailto:anders.sorensen@example.com">anders.sorensen@example.com</a></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>(612) 555-0191</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Copenhagen, Denmark</span></li>
+                  <li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M2.5 21h19"/><path d="M8 7h4M8 11h4M8 15h4"/></svg><span>Havn Logistics</span></li>
+                </ul>
+              </div>
+              <div class="gp-now">
+                <p class="gp-now-label">Past guest</p>
+                <p class="gp-now-detail">Last stay 14&ndash;17 Jul</p>
+              </div>
+            </div>
+            <dl class="gp-stats">
+              <div><dt>Stays</dt><dd>3</dd></div>
+              <div><dt>Nights</dt><dd>8</dd></div>
+              <div><dt>Lifetime spend</dt><dd>$2,040</dd></div>
+              <div><dt>Average rate</dt><dd>$255</dd></div>
+            </dl>
+            <div class="gp-cols">
+              <section class="gp-block" aria-labelledby="gp-sorensen-prefs">
+                <h3 class="gp-sub" id="gp-sorensen-prefs">Preferences</h3>
+                <dl class="prefs">
+                  <div><dt>Room</dt><dd><span class="pref">King bed</span></dd></div>
+                  <div><dt>Comfort</dt><dd><span class="pref">Two extra pillows</span></dd></div>
+                  <div><dt>Dining</dt><dd><span class="pref">Early coffee</span></dd></div>
+                  <div><dt>Service</dt><dd><span class="pref">Receipts by email</span></dd></div>
+                </dl>
+              </section>
+              <section class="gp-block" aria-labelledby="gp-sorensen-notes">
+                <h3 class="gp-sub" id="gp-sorensen-notes">Front desk notes</h3>
+                <ul class="gp-notes">
+                  <li><p>Mentioned a return trip in November for a trade show.</p><small>Jonas Reyes &middot; 17 Jul</small></li>
+                </ul>
+              </section>
+            </div>
+            <section class="gp-block" aria-labelledby="gp-sorensen-hist">
+              <h3 class="gp-sub" id="gp-sorensen-hist">Stay history</h3>
+              <div class="table-wrap">
+                <table class="data-table history-table">
+                  <thead><tr><th scope="col">Dates</th><th scope="col">Room</th><th scope="col" class="num">Nights</th><th scope="col">Rate plan</th><th scope="col" class="num">Spend</th></tr></thead>
+                  <tbody>
+                    <tr><td>14&ndash;17 Jul</td><td><strong>208</strong> <small>Deluxe King</small></td><td class="num">3</td><td>Best available</td><td class="num">$777</td></tr>
+                    <tr><td>22&ndash;25 Apr</td><td><strong>107</strong> <small>Deluxe King</small></td><td class="num">3</td><td>Best available</td><td class="num">$777</td></tr>
+                    <tr><td>9&ndash;11 Oct</td><td><strong>104</strong> <small>Classic Queen</small></td><td class="num">2</td><td>Advance purchase</td><td class="num">$386</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; The Harlow Hotel &middot; Frontdesk property management</p>
+      <p>Template by <a href="https://uicookies.com/">uiCookies</a></p>
+    </footer>
+    </div>
+  </div>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
