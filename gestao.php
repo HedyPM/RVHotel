@@ -11,6 +11,17 @@ if ($_SESSION['user_status'] === 'f') {
     header('Location: index.html');
     exit;
 }
+if ($_SESSION['user_status'] === 't') {
+    $tempoLimiteInatividade = 60;
+    $agora = time();
+
+    if (isset($_SESSION['last_activity']) && $agora - (int) $_SESSION['last_activity'] >= $tempoLimiteInatividade) {
+        header('Location: logout.php');
+        exit;
+    }
+
+    $_SESSION['last_activity'] = $agora;
+}
 
 //verificacao de inputs
 require_once __DIR__ . '/config/database.php';
@@ -691,12 +702,7 @@ $aviso = $aviso ?? null;
                 <circle cx="9.5" cy="7.5" r="3.75" />
                 <path d="M21 20v-1.5a4 4 0 0 0-3-3.87M15.5 3.9a3.75 3.75 0 0 1 0 7.2" />
               </svg>',
-                        'quartos' => '<svg class="ic" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true" focusable="false">
-                <path d="M3 19.5V12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.5" />
-                <path d="M5 10V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V10" />
-                <path d="M12 4.5V10M3 16.5h18" />
+                        'quartos' => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M3 19.5V12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.5" />   <path d="M5 10V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V10" />  <path d="M12 4.5V10M3 16.5h18" />
               </svg>',
                         'reservas' => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -1616,6 +1622,27 @@ $aviso = $aviso ?? null;
         </div>
     </div>
     <script src="frontdesk/js/vendor/bootstrap.bundle.min.js"></script>
+    <?php if (($_SESSION['user_status'] ?? null) === 't'): ?>
+        <script>
+            (() => {
+                let temporizadorInatividade;
+                const tempoLimiteInatividade = <?= $tempoLimiteInatividade * 1000 ?>;
+
+                const reiniciarTemporizadorInatividade = () => {
+                    window.clearTimeout(temporizadorInatividade);
+                    temporizadorInatividade = window.setTimeout(() => {
+                        window.location.href = 'logout.php';
+                    }, tempoLimiteInatividade);
+                };
+
+                ['click', 'keydown', 'input', 'touchstart'].forEach((evento) => {
+                    document.addEventListener(evento, reiniciarTemporizadorInatividade, { passive: true });
+                });
+
+                reiniciarTemporizadorInatividade();
+            })();
+        </script>
+    <?php endif; ?>
 </body>
 
 </html>
