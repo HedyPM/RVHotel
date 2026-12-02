@@ -6,6 +6,17 @@ if (!isset($_SESSION['authenticated']) || $_SESSION['authenticated'] !== true) {
     header('Location: login.php');
     exit;
 }
+if ($_SESSION['user_status'] === 'f') {
+    $tempoLimiteInatividade = 60 * 10;
+    $agora = time();
+
+    if (isset($_SESSION['last_activity']) && $agora - (int) $_SESSION['last_activity'] >= $tempoLimiteInatividade) {
+        header('Location: logout.php');
+        exit;
+    }
+
+    $_SESSION['last_activity'] = $agora;
+}
 require_once __DIR__ . '/config/database.php';
 
 function reserva_h($value): string
@@ -483,6 +494,26 @@ if ($hasValidSearch) {
     <script src="js/jquery-3.0.0.min.js"></script>
     <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
     <script src="js/custom.js"></script>
+    <script>
+        (() => {
+            let temporizadorInatividade;
+            const tempoLimiteInatividade = <?= $tempoLimiteInatividade * 1000 ?>;
+
+            const reiniciarTemporizadorInatividade = () => {
+                window.clearTimeout(temporizadorInatividade);
+                temporizadorInatividade = window.setTimeout(() => {
+                    window.location.href = 'logout.php';
+                }, tempoLimiteInatividade);
+            };
+
+            ['click', 'keydown', 'input', 'touchstart'].forEach((evento) => {
+                document.addEventListener(evento, reiniciarTemporizadorInatividade, { passive: true });
+            });
+
+            reiniciarTemporizadorInatividade();
+        })();
+    </script>
 </body>
+
 
 </html>

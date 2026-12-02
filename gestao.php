@@ -12,7 +12,7 @@ if ($_SESSION['user_status'] === 'f') {
     exit;
 }
 if ($_SESSION['user_status'] === 't') {
-    $tempoLimiteInatividade = 60;
+    $tempoLimiteInatividade = 60 * 30;
     $agora = time();
 
     if (isset($_SESSION['last_activity']) && $agora - (int) $_SESSION['last_activity'] >= $tempoLimiteInatividade) {
@@ -732,7 +732,7 @@ $aviso = $aviso ?? null;
                             </a>
                         </li>
 
-                    
+
                     <?php endforeach; ?>
                     <li>
                         <a class="side-link" href="useradmin.php">
@@ -768,12 +768,12 @@ $aviso = $aviso ?? null;
                     <small>Gestor RVHotel</small>
                 </span>
                 <form method="get" action="logout.php" class="sidebar-logout">
-                    <button class="icon-btn icon-btn-quiet" type="submit" aria-label="Terminar sessão"><svg class="ic" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-            aria-hidden="true" focusable="false">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <path d="m16 17 5-5-5-5M21 12H9" />
-          </svg></button>
+                    <button class="icon-btn icon-btn-quiet" type="submit" aria-label="Terminar sessão"><svg class="ic"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <path d="m16 17 5-5-5-5M21 12H9" />
+                        </svg></button>
                 </form>
             </div>
         </aside>
@@ -805,12 +805,11 @@ $aviso = $aviso ?? null;
                 <div class="topbar-actions">
                     <span class="business-date d-none d-md-inline-flex">
                         <span aria-hidden="true">
-                            <svg class="ic" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true" focusable="false">
-              <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
-              <path d="M8 2.5v4M16 2.5v4M3 10h18" />
-            </svg>
+                            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+                                <path d="M8 2.5v4M16 2.5v4M3 10h18" />
+                            </svg>
                         </span>
                         <span><?= h(date('d/m/Y')) ?></span>
                     </span>
@@ -839,27 +838,26 @@ $aviso = $aviso ?? null;
                     <section class="kpi-grid" aria-label="Resumo da gestão">
                         <article class="kpi">
                             <div class="kpi-top">
-                                <h2 class="kpi-label">Hóspedes registados</h2><span class="kpi-ic"
-                                    aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" />
-                <circle cx="9.5" cy="7.5" r="3.75" />
-                <path d="M21 20v-1.5a4 4 0 0 0-3-3.87M15.5 3.9a3.75 3.75 0 0 1 0 7.2" />
-              </svg></span>
+                                <h2 class="kpi-label">Hóspedes registados</h2><span class="kpi-ic" aria-hidden="true"><svg
+                                        class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" />
+                                        <circle cx="9.5" cy="7.5" r="3.75" />
+                                        <path d="M21 20v-1.5a4 4 0 0 0-3-3.87M15.5 3.9a3.75 3.75 0 0 1 0 7.2" />
+                                    </svg></span>
                             </div>
                             <p class="kpi-value"><?= count($hospedes) ?></p>
                             <p class="kpi-foot"><span>Clientes na base de dados</span></p>
                         </article>
                         <article class="kpi">
                             <div class="kpi-top">
-                                <h2 class="kpi-label">Quartos disponíveis</h2><span class="kpi-ic"
-                                    aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-                aria-hidden="true" focusable="false">
-                <path d="M3 19.5V12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.5" />
-                <path d="M5 10V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V10" />
-                <path d="M12 4.5V10M3 16.5h18" />
-              </svg></span>
+                                <h2 class="kpi-label">Quartos disponíveis</h2><span class="kpi-ic" aria-hidden="true"><svg
+                                        class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M3 19.5V12a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7.5" />
+                                        <path d="M5 10V6.5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2V10" />
+                                        <path d="M12 4.5V10M3 16.5h18" />
+                                    </svg></span>
                             </div>
                             <p class="kpi-value"><?= $quartosDisponiveis ?><span class="kpi-unit"> /
                                     <?= $quantidadeQuartos ?></span>
@@ -872,26 +870,26 @@ $aviso = $aviso ?? null;
                         </article>
                         <article class="kpi">
                             <div class="kpi-top">
-                                <h2 class="kpi-label">Reservas registadas</h2><span class="kpi-ic"
-                                    aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
-                <path d="M8 2.5v4M16 2.5v4M3 10h18" />
-                <path d="m9 15.5 2 2 4-4" />
-              </svg></span>
+                                <h2 class="kpi-label">Reservas registadas</h2><span class="kpi-ic" aria-hidden="true"><svg
+                                        class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <rect x="3" y="4.5" width="18" height="16.5" rx="2" />
+                                        <path d="M8 2.5v4M16 2.5v4M3 10h18" />
+                                        <path d="m9 15.5 2 2 4-4" />
+                                    </svg></span>
                             </div>
                             <p class="kpi-value"><?= $reservasAtivas ?></p>
                             <p class="kpi-foot"><span><?= count($reservas) ?> reservas no histórico</span></p>
                         </article>
                         <article class="kpi">
                             <div class="kpi-top">
-                                <h2 class="kpi-label">Pagamentos recebidos</h2><span class="kpi-ic"
-                                    aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" />
-                <circle cx="9.5" cy="7.5" r="3.75" />
-                <path d="M21 20v-1.5a4 4 0 0 0-3-3.87M15.5 3.9a3.75 3.75 0 0 1 0 7.2" />
-              </svg></span>
+                                <h2 class="kpi-label">Pagamentos recebidos</h2><span class="kpi-ic" aria-hidden="true"><svg
+                                        class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                        <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" />
+                                        <circle cx="9.5" cy="7.5" r="3.75" />
+                                        <path d="M21 20v-1.5a4 4 0 0 0-3-3.87M15.5 3.9a3.75 3.75 0 0 1 0 7.2" />
+                                    </svg></span>
                             </div>
                             <p class="kpi-value"><?= number_format($totalPago, 2, ',', ' ') ?><span class="kpi-unit">
                                     MT</span></p>
@@ -1624,23 +1622,23 @@ $aviso = $aviso ?? null;
     <script src="frontdesk/js/vendor/bootstrap.bundle.min.js"></script>
     <?php if (($_SESSION['user_status'] ?? null) === 't'): ?>
         <script>
-            (() => {
-                let temporizadorInatividade;
-                const tempoLimiteInatividade = <?= $tempoLimiteInatividade * 1000 ?>;
+                (() => {
+                    let temporizadorInatividade;
+                    const tempoLimiteInatividade = <?= $tempoLimiteInatividade * 1000 ?>;
 
-                const reiniciarTemporizadorInatividade = () => {
-                    window.clearTimeout(temporizadorInatividade);
-                    temporizadorInatividade = window.setTimeout(() => {
-                        window.location.href = 'logout.php';
-                    }, tempoLimiteInatividade);
-                };
+                    const reiniciarTemporizadorInatividade = () => {
+                        window.clearTimeout(temporizadorInatividade);
+                        temporizadorInatividade = window.setTimeout(() => {
+                            window.location.href = 'logout.php';
+                        }, tempoLimiteInatividade);
+                    };
 
-                ['click', 'keydown', 'input', 'touchstart'].forEach((evento) => {
-                    document.addEventListener(evento, reiniciarTemporizadorInatividade, { passive: true });
-                });
+                    ['click', 'keydown', 'input', 'touchstart'].forEach((evento) => {
+                        document.addEventListener(evento, reiniciarTemporizadorInatividade, { passive: true });
+                    });
 
-                reiniciarTemporizadorInatividade();
-            })();
+                    reiniciarTemporizadorInatividade();
+                })();
         </script>
     <?php endif; ?>
 </body>
